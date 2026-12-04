@@ -60,7 +60,19 @@
   },
   "manage_prices": {
     "title": "Menaxho Çmimet",
-    "description": "Përditëso çmimet e karburantit për çdo stacion"
+    "description": "Përditëso çmimet e karburantit për çdo stacion",
+    "notify": {
+      "button": "Njofto abonentët",
+      "confirm_title": "Njofto abonentët?",
+      "confirm_text": "Do t'u dërgohet një email të gjithë abonentëve që çmimet e karburantit kanë ndryshuar. Ky veprim nuk mund të kthehet mbrapsht.",
+      "cancel": "Anulo",
+      "confirm": "Po, dërgo",
+      "sending": "Duke dërguar…",
+      "success_title": "Njoftimi u dërgua!",
+      "success_text": "U dërguan {{count}} email-e.",
+      "error": "Dërgimi dështoi. Provoni përsëri.",
+      "close": "Mbyll"
+    }
   },
   "seo": {
     "home": {

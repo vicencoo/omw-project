@@ -60,7 +60,19 @@
   },
   "manage_prices": {
     "title": "Manage Prices",
-    "description": "Update fuel prices for each station"
+    "description": "Update fuel prices for each station",
+    "notify": {
+      "button": "Notify subscribers",
+      "confirm_title": "Notify subscribers?",
+      "confirm_text": "An email will be sent to all subscribers letting them know that fuel prices have changed. This action can't be undone.",
+      "cancel": "Cancel",
+      "confirm": "Yes, send",
+      "sending": "Sending…",
+      "success_title": "Notification sent!",
+      "success_text": "{{count}} emails were sent.",
+      "error": "Sending failed. Please try again.",
+      "close": "Close"
+    }
   },
   "seo": {
     "home": {

@@ -1,4 +1,13 @@
-import { Pencil, Check, X, MapPin, Fuel } from "lucide-react";
+import {
+  Pencil,
+  Check,
+  X,
+  MapPin,
+  Fuel,
+  Bell,
+  CheckCircle2,
+  Loader2,
+} from "lucide-react";
 import { useManagePrices } from "./useManagePrices";
 import { useTranslation } from "react-i18next";
 import { ManagePricesSkeleton } from "./ManagePricesSkeleton";
@@ -66,10 +75,14 @@ export const ManagePrices = () => {
     cancelEdit,
     disableButton,
     loading,
-    changeStationPrice,
-    changeValue,
-    station,
-    submitStation,
+    // changeStationPrice,
+    // changeValue,
+    // station,
+    // submitStation,
+    closeNotify,
+    notify,
+    openNotify,
+    sendNotification,
   } = useManagePrices();
   const { t } = useTranslation("common");
 
@@ -77,7 +90,7 @@ export const ManagePrices = () => {
 
   return (
     <div className="min-h-screen container py-10">
-      <div className="mb-8">
+      {/* <div className="mb-8">
         <div className="flex items-center gap-3 mb-1">
           <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
             <Fuel size={16} className="text-white" />
@@ -89,6 +102,29 @@ export const ManagePrices = () => {
         <p className="text-gray-400 text-sm ml-11">
           {t("manage_prices.description")}
         </p>
+      </div> */}
+      <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-3 mb-1">
+            <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
+              <Fuel size={16} className="text-white" />
+            </div>
+            <h1 className="text-gray-900 text-2xl font-bold tracking-tight">
+              {t("manage_prices.title")}
+            </h1>
+          </div>
+          <p className="text-gray-400 text-sm ml-11">
+            {t("manage_prices.description")}
+          </p>
+        </div>
+
+        <button
+          onClick={openNotify}
+          className="inline-flex items-center gap-2 rounded-xl bg-green-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-green-700"
+        >
+          <Bell size={16} />
+          {t("manage_prices.notify.button")}
+        </button>
       </div>
 
       {/* <div className="flex flex-col gap-3 mb-10">
@@ -242,6 +278,79 @@ export const ManagePrices = () => {
           ))
         )}
       </div>
+      {notify.open && (
+        <div
+          className="fixed inset-0 z-1100 flex items-center justify-center bg-black/40 p-4"
+          onClick={closeNotify}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {notify.status === "done" ? (
+              <div className="flex flex-col items-center text-center">
+                <CheckCircle2 size={44} className="mb-3 text-green-600" />
+                <h2 className="text-lg font-bold text-gray-900">
+                  {t("manage_prices.notify.success_title")}
+                </h2>
+                <p className="mt-1 text-sm text-gray-500">
+                  {t("manage_prices.notify.success_text", {
+                    count: notify.sent,
+                  })}
+                </p>
+                <button
+                  onClick={closeNotify}
+                  className="mt-6 w-full rounded-xl bg-green-600 py-2.5 text-sm font-semibold text-white hover:bg-green-700"
+                >
+                  {t("manage_prices.notify.close")}
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-green-50">
+                  <Bell size={20} className="text-green-600" />
+                </div>
+                <h2 className="text-lg font-bold text-gray-900">
+                  {t("manage_prices.notify.confirm_title")}
+                </h2>
+                <p className="mt-1 text-sm leading-relaxed text-gray-500">
+                  {t("manage_prices.notify.confirm_text")}
+                </p>
+
+                {notify.status === "error" && (
+                  <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+                    {t("manage_prices.notify.error")}
+                  </p>
+                )}
+
+                <div className="mt-6 flex gap-3">
+                  <button
+                    onClick={closeNotify}
+                    disabled={notify.status === "sending"}
+                    className="flex-1 rounded-xl border border-gray-200 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+                  >
+                    {t("manage_prices.notify.cancel")}
+                  </button>
+                  <button
+                    onClick={sendNotification}
+                    disabled={notify.status === "sending"}
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-green-600 py-2.5 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-70"
+                  >
+                    {notify.status === "sending" && (
+                      <Loader2 size={16} className="animate-spin" />
+                    )}
+                    {notify.status === "sending"
+                      ? t("manage_prices.notify.sending")
+                      : t("manage_prices.notify.confirm")}
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
