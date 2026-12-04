@@ -20,13 +20,12 @@ export const useManagePrices = () => {
   const [notify, setNotify] = useState({
     open: false,
     status: "idle",
-    sent: 0,
   });
   const [loading, setLoading] = useState(true);
   //
   // const [station, setStation] = useState(Location);
 
-  const openNotify = () => setNotify({ open: true, status: "idle", sent: 0 });
+  const openNotify = () => setNotify({ open: true, status: "idle" });
 
   const closeNotify = () =>
     setNotify((n) => (n.status === "sending" ? n : { ...n, open: false }));
@@ -34,8 +33,8 @@ export const useManagePrices = () => {
   const sendNotification = async () => {
     setNotify((n) => ({ ...n, status: "sending" }));
     try {
-      const { data } = await axios.post("/notify-subscribers");
-      setNotify({ open: true, status: "done", sent: data.sent });
+      await axios.post("/notify-subscribers");
+      setNotify({ open: true, status: "done" });
     } catch {
       setNotify((n) => ({ ...n, status: "error" }));
     }

@@ -69,7 +69,7 @@
       "confirm": "Yes, send",
       "sending": "Sending…",
       "success_title": "Notification sent!",
-      "success_text": "{{count}} emails were sent.",
+      "success_text": "Subscribers will receive the notification by email.",
       "error": "Sending failed. Please try again.",
       "close": "Close"
     }

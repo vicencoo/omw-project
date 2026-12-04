@@ -86,8 +86,6 @@ export const ManagePrices = () => {
   } = useManagePrices();
   const { t } = useTranslation("common");
 
-  console.log(stations);
-
   return (
     <div className="min-h-screen container py-10">
       {/* <div className="mb-8">
@@ -296,9 +294,7 @@ export const ManagePrices = () => {
                   {t("manage_prices.notify.success_title")}
                 </h2>
                 <p className="mt-1 text-sm text-gray-500">
-                  {t("manage_prices.notify.success_text", {
-                    count: notify.sent,
-                  })}
+                  {t("manage_prices.notify.success_text")}
                 </p>
                 <button
                   onClick={closeNotify}

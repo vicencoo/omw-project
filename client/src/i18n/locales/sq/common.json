@@ -69,7 +69,7 @@
       "confirm": "Po, dërgo",
       "sending": "Duke dërguar…",
       "success_title": "Njoftimi u dërgua!",
-      "success_text": "U dërguan {{count}} email-e.",
+      "success_text": "Abonentët do ta marrin njoftimin me email.",
       "error": "Dërgimi dështoi. Provoni përsëri.",
       "close": "Mbyll"
     }
