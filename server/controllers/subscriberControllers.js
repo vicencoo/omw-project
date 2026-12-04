@@ -14,7 +14,7 @@ const MAX_PER_IP_PER_HOUR = 5;
 
 // Notifications
 const TEST_MODE = true; // true = send only to TEST_EMAIL, false = send to all active subscribers
-const TEST_EMAIL = "vicencollanaj777@gmail.com";
+const TEST_EMAIL = "vicencollanaj2004@gmail.com";
 const SEND_DELAY_MS = 300; // pause between emails so Gmail doesn't flag the account
 const PRICES_URL = "https://www.omw.al/prices";
 
@@ -113,7 +113,7 @@ const buildEmail = ({ date, unsubscribeUrl }) => {
           <tr>
             <td style="padding:36px 32px 8px;">
               <div style="font-size:12px;color:#c17d2e;letter-spacing:2px;text-transform:uppercase;font-weight:700;">${date}</div>
-              <h1 style="margin:10px 0 16px;font-size:26px;line-height:1.25;color:#0f1a14;">Çmimet e karburantit u përditësuan ⛽</h1>
+              <h1 style="margin:10px 0 16px;font-size:26px;line-height:1.25;color:#0f1a14;">Çmimet e karburantit u përditësuan</h1>
               <p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#4a5c51;">
                 Përshëndetje! Ju njoftojmë që çmimet e karburantit në stacionet OMW sapo ndryshuan.
               </p>
@@ -136,7 +136,7 @@ const buildEmail = ({ date, unsubscribeUrl }) => {
           <tr>
             <td style="padding:8px 32px 34px;">
               <p style="margin:0;font-size:14px;line-height:1.6;color:#4a5c51;text-align:center;">
-                Ju presim në stacionet OMW, të hapura 24/7. Udhëtim të mbarë! 🚗
+                Ju presim në stacionet OMW, të hapura 24/7. Udhëtim të mbarë!
               </p>
             </td>
           </tr>
@@ -280,7 +280,7 @@ exports.sendNotification = async (req, res) => {
         await transporter.sendMail({
           from: `"OMW – Çmimet e karburantit" <${process.env.EMAIL_USER}>`,
           to: email,
-          subject: `⛽ Çmimet e karburantit u përditësuan – ${date}`,
+          subject: `Çmimet e karburantit u përditësuan – ${date}`,
           html,
           text,
           headers: { "List-Unsubscribe": `<${unsubscribeUrl}>` },
