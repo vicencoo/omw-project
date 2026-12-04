@@ -8,7 +8,11 @@
   "note": "You can unsubscribe at any time.",
   "close": "Close",
   "thanks_title": "Thank you!",
-  "thanks_text": "We'll email you whenever the fuel price changes.",
+  "thanks_text": "We'll email you whenever fuel prices change.",
+  "spam_title": "📩 Check your Spam folder too",
+  "spam_text_1": "Notifications come from",
+  "spam_text_2": "If our email ends up in Spam, open it and tap \"Not spam\" so future notifications go straight to your Inbox.",
+  "got_it": "OK, got it",
   "errors": {
     "invalid_email": "Please enter a valid email.",
     "fake_email": "Please use a real email address.",

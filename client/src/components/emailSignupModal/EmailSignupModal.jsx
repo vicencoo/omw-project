@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next";
 import { Text } from "../Text";
 import { useEmailSignup } from "./useEmailSignup";
 
+const SENDER_EMAIL = "atoillegal@gmail.com";
+
 export const EmailSignupModal = () => {
   const { t } = useTranslation("signup");
   const {
@@ -49,10 +51,27 @@ export const EmailSignupModal = () => {
               className="mr-7 mb-2 leading-tight"
             />
             <Text
-              className="leading-relaxed text-[#4A5C51]"
+              className="mb-4 leading-relaxed text-[#4A5C51]"
               size="text-sm"
               text={t("thanks_text")}
             />
+
+            <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+              <p className="mb-1 text-sm font-semibold text-amber-900">
+                {t("spam_title")}
+              </p>
+              <p className="text-sm leading-relaxed text-amber-900/80">
+                {t("spam_text_1")} <strong>{SENDER_EMAIL}</strong>.{" "}
+                {t("spam_text_2")}
+              </p>
+            </div>
+
+            <button
+              onClick={close}
+              className="w-full rounded-full bg-[#13703A] px-4 py-3 text-[15px] font-semibold text-white hover:bg-[#0D5A2D]"
+            >
+              {t("got_it")}
+            </button>
           </>
         ) : (
           <form onSubmit={submit} noValidate>

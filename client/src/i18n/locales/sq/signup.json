@@ -8,7 +8,12 @@
   "note": "Mund të çregjistroheni kurdoherë.",
   "close": "Mbyll",
   "thanks_title": "Faleminderit!",
-  "thanks_text": "Do t'ju njoftojmë me email sa herë ndryshon çmimi i karburantit.",
+  "thanks_text": "Do t'ju njoftojmë me email sa herë ndryshojnë çmimet e karburantit.",
+  "spam_title": "📩 Kontrolloni edhe dosjen Spam",
+  "spam_text_1": "Njoftimet vijnë nga",
+  "spam_text_2": "Nëse email-i ynë përfundon te Spam, hapeni dhe shtypni \"Nuk është spam\", që njoftimet e ardhshme t'ju vijnë direkt në Inbox.",
+  "got_it": "Në rregull, e kuptova",
+
   "errors": {
     "invalid_email": "Shkruani një email të vlefshëm.",
     "fake_email": "Përdorni një adresë email të vërtetë.",

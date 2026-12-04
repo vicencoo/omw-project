@@ -68,7 +68,6 @@ export const useEmailSignup = (t) => {
       });
       localStorage.setItem(STORAGE_KEY, "subscribed");
       setStatus("done");
-      setTimeout(() => setOpen(false), 2500);
     } catch (err) {
       setStatus("idle");
       const code = err.response?.data?.code || "generic";
