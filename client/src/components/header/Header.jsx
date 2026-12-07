@@ -8,6 +8,7 @@ import { HeaderItems } from "../../constants/headerItems";
 import { OmwLogo } from "../OmwLogo";
 import { useTranslation } from "react-i18next";
 import { isAdminAuthenticated } from "../../utils/auth";
+import { InstallAppButton } from "../installApp/InstallAppButton";
 
 export const Header = () => {
   const { selectedLocale, handleChangeLocale, isOpen, toggle, wrapperRef } =
@@ -44,7 +45,8 @@ export const Header = () => {
             </NavLink>
           ))}
         </div>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4">
+          <InstallAppButton />
           <div className="relative " ref={wrapperRef}>
             <div
               className="flex items-center gap-1 cursor-pointer select-none"

@@ -1,0 +1,12 @@
+{
+  "button": "Get the app",
+  "title": "Install the OMW app",
+  "text": "OMW prices and stations in one tap.",
+  "ios_step_1": "Tap the Share button",
+  "ios_step_2": "Choose «Add to Home Screen»",
+  "ios_step_3": "Tap «Add»",
+  "inapp_text": "Open omw.al in Safari or Chrome to install the app.",
+  "other_text": "Open the browser menu (⋮) and choose «Install app» or «Add to Home screen».",
+  "got_it": "Got it",
+  "close": "Close"
+}

@@ -1,0 +1,12 @@
+{
+  "button": "Instalo App",
+  "title": "Instalo aplikacionin OMW",
+  "text": "Çmimet dhe pikat OMW me një prekje.",
+  "ios_step_1": "Shtypni butonin Share",
+  "ios_step_2": "Zgjidhni «Shto në ekranin kryesor»",
+  "ios_step_3": "Shtypni «Shto»",
+  "inapp_text": "Hapeni omw.al në Safari ose Chrome për ta instaluar aplikacionin.",
+  "other_text": "Hapni menunë e browser-it (⋮) dhe zgjidhni «Instalo aplikacionin» ose «Shto në ekranin kryesor».",
+  "got_it": "Në rregull",
+  "close": "Mbyll"
+}

@@ -10,3 +10,10 @@ createRoot(document.getElementById("root")).render(
     <Analytics />
   </StrictMode>,
 );
+
+// Needed so the site can be installed as an app
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}

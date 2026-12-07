@@ -19,6 +19,8 @@ import sqLegal from "./locales/sq/legal.json";
 import enLegal from "./locales/en/legal.json";
 import sqSignup from "./locales/sq/signup.json";
 import enSignup from "./locales/en/signup.json";
+import sqInstall from "./locales/sq/install.json";
+import enInstall from "./locales/en/install.json";
 
 const savedLanguage = localStorage.getItem("language") || "sq";
 
@@ -34,6 +36,7 @@ i18n.use(initReactI18next).init({
       locations: sqLocations,
       legal: sqLegal,
       signup: sqSignup,
+      install: sqInstall,
     },
     en: {
       home: enHome,
@@ -45,6 +48,7 @@ i18n.use(initReactI18next).init({
       locations: enLocations,
       legal: enLegal,
       signup: enSignup,
+      install: enInstall,
     },
   },
   lng: savedLanguage,
@@ -59,6 +63,7 @@ i18n.use(initReactI18next).init({
     "locations",
     "legal",
     "signup",
+    "install",
   ],
   defaultNS: "common",
   interpolation: {
