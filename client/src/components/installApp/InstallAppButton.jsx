@@ -1,6 +1,7 @@
-import { Download, Share } from "lucide-react";
+import { Download } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useInstallApp } from "./useInstallApp.jsx";
+import { useInstallApp } from "./useInstallApp";
+import { IosInstallGuide } from "./IosInstallGuide";
 
 export const InstallAppButton = () => {
   const { t } = useTranslation("install");
@@ -16,7 +17,11 @@ export const InstallAppButton = () => {
         {t("button")}
       </button>
 
-      {helpOpen && (
+      {helpOpen && helpType.startsWith("ios") && (
+        <IosInstallGuide type={helpType} onClose={closeHelp} />
+      )}
+
+      {helpOpen && !helpType.startsWith("ios") && (
         <div
           className="fixed inset-0 z-2100 flex items-end bg-black/25 sm:items-center sm:justify-center sm:bg-black/45 sm:p-4"
           onClick={closeHelp}
@@ -53,27 +58,9 @@ export const InstallAppButton = () => {
               </div>
             </div>
 
-            {helpType === "ios" ? (
-              <ol className="mb-5 flex flex-col gap-2 text-sm">
-                <li className="flex items-center gap-2 rounded-xl bg-green-50 p-3">
-                  <span className="font-bold text-[#13703A]">1.</span>
-                  {t("ios_step_1")}
-                  <Share size={16} className="text-[#13703A]" />
-                </li>
-                <li className="flex items-center gap-2 rounded-xl bg-green-50 p-3">
-                  <span className="font-bold text-[#13703A]">2.</span>
-                  {t("ios_step_2")}
-                </li>
-                <li className="flex items-center gap-2 rounded-xl bg-green-50 p-3">
-                  <span className="font-bold text-[#13703A]">3.</span>
-                  {t("ios_step_3")}
-                </li>
-              </ol>
-            ) : (
-              <p className="mb-5 rounded-xl bg-green-50 p-3 text-sm leading-relaxed">
-                {t(helpType === "inapp" ? "inapp_text" : "other_text")}
-              </p>
-            )}
+            <p className="mb-5 rounded-xl bg-green-50 p-3 text-sm leading-relaxed">
+              {t(helpType === "inapp" ? "inapp_text" : "other_text")}
+            </p>
 
             <button
               onClick={closeHelp}

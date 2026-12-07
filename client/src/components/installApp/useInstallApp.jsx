@@ -1,26 +1,37 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 // The browser fires this once, often before React mounts, so catch it early
 let deferredPrompt = null;
 const listeners = new Set();
 const notify = () => listeners.forEach((fn) => fn());
 
-window.addEventListener('beforeinstallprompt', (e) => {
+window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredPrompt = e;
   notify();
 });
-window.addEventListener('appinstalled', () => {
+window.addEventListener("appinstalled", () => {
   deferredPrompt = null;
   notify();
 });
 
+const ua = navigator.userAgent;
+
 const isIos = () =>
-  /iphone|ipad|ipod/i.test(navigator.userAgent) ||
-  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  /iphone|ipad|ipod/i.test(ua) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
 // Instagram/Facebook browsers can't install apps
-const isInAppBrowser = () => /instagram|fban|fbav/i.test(navigator.userAgent);
+const isInAppBrowser = () => /instagram|fban|fbav/i.test(ua);
+
+// Which install steps the visitor needs
+const getHelpType = () => {
+  if (isInAppBrowser()) return "inapp";
+  if (!isIos()) return "other";
+  if (/CriOS|FxiOS|EdgiOS/.test(ua)) return "ios-other"; // Share is at the top
+  const safariVersion = Number(ua.match(/Version\/(\d+)/)?.[1]);
+  return safariVersion >= 26 ? "ios-safari" : "ios-safari-old"; // 26+: Share is under •••
+};
 
 export const useInstallApp = () => {
   const [, rerender] = useState(0);
@@ -41,12 +52,10 @@ export const useInstallApp = () => {
     notify();
   };
 
-  const helpType = isInAppBrowser() ? 'inapp' : isIos() ? 'ios' : 'other';
-
   return {
     install,
     helpOpen,
-    helpType,
+    helpType: getHelpType(),
     closeHelp: () => setHelpOpen(false),
   };
 };
