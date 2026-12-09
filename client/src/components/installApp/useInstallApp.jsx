@@ -24,9 +24,16 @@ const isIos = () =>
 // Instagram/Facebook browsers can't install apps
 const isInAppBrowser = () => /instagram|fban|fbav/i.test(ua);
 
+// Safari on Mac: installs from File → Add to Dock
+const isMacSafari = () =>
+  /Macintosh/.test(ua) &&
+  /Safari/.test(ua) &&
+  !/Chrome|Chromium|Edg|Firefox|OPR/.test(ua);
+
 // Which install steps the visitor needs
 const getHelpType = () => {
   if (isInAppBrowser()) return "inapp";
+  if (isMacSafari() && navigator.maxTouchPoints === 0) return "mac-safari";
   if (!isIos()) return "other";
   if (/CriOS|FxiOS|EdgiOS/.test(ua)) return "ios-other"; // Share is at the top
   const safariVersion = Number(ua.match(/Version\/(\d+)/)?.[1]);

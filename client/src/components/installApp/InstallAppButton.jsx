@@ -59,7 +59,7 @@ export const InstallAppButton = () => {
             </div>
 
             <p className="mb-5 rounded-xl bg-green-50 p-3 text-sm leading-relaxed">
-              {t(helpType === "inapp" ? "inapp_text" : "other_text")}
+              {t(`${helpType.replace("-", "_")}_text`)}
             </p>
 
             <button
